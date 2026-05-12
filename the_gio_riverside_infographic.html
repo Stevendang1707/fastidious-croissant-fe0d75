@@ -1,0 +1,339 @@
+
+<style>
+  .ig-wrap { font-family: var(--font-sans); padding: 0; }
+  .ig-header { background: #0c4472; border-radius: var(--border-radius-lg); padding: 24px 28px 20px; margin-bottom: 14px; }
+  .ig-header-tag { font-size: 11px; letter-spacing: 0.08em; color: #85b7eb; text-transform: uppercase; margin-bottom: 6px; }
+  .ig-header-title { font-size: 28px; font-weight: 500; color: #fff; line-height: 1.2; margin-bottom: 2px; }
+  .ig-header-sub { font-size: 14px; color: #b5d4f4; margin-bottom: 14px; }
+  .ig-header-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ig-pill { background: rgba(255,255,255,0.12); border: 0.5px solid rgba(255,255,255,0.25); border-radius: 999px; font-size: 12px; color: #e6f1fb; padding: 4px 12px; display: flex; align-items: center; gap: 5px; }
+  .ig-pill i { font-size: 13px; }
+
+  .ig-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .ig-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+  .ig-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 16px 18px; }
+  .card-title { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .card-title i { font-size: 14px; }
+
+  .stat-num { font-size: 26px; font-weight: 500; color: var(--color-text-primary); line-height: 1; }
+  .stat-unit { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; }
+  .stat-accent { color: #185fa5; }
+
+  .loc-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; font-size: 13px; }
+  .loc-row i { font-size: 15px; color: #185fa5; flex-shrink: 0; margin-top: 1px; }
+  .loc-label { font-size: 11px; color: var(--color-text-secondary); }
+  .loc-val { color: var(--color-text-primary); }
+
+  .unit-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 13px; }
+  .unit-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .unit-type { color: var(--color-text-secondary); }
+  .unit-area { color: var(--color-text-primary); }
+  .unit-price { font-weight: 500; color: #185fa5; }
+
+  .prog-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+  .prog-bar { background: var(--color-background-secondary); border-radius: 999px; height: 6px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 999px; background: #185fa5; }
+  .prog-item { margin-bottom: 10px; }
+  .prog-item:last-child { margin-bottom: 0; }
+
+  .amen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .amen-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--color-text-secondary); }
+  .amen-item i { font-size: 14px; color: #185fa5; flex-shrink: 0; }
+
+  .tower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tower-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; }
+  .tower-name { font-size: 12px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .tower-desc { font-size: 11px; color: var(--color-text-secondary); }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { background: #e6f1fb; color: #0c447c; border-radius: 6px; font-size: 11px; padding: 4px 10px; }
+
+  .timeline { }
+  .tl-item { display: flex; gap: 12px; margin-bottom: 10px; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: #185fa5; flex-shrink: 0; margin-top: 4px; }
+  .tl-dot.done { background: #1d9e75; }
+  .tl-dot.active { background: #ef9f27; }
+  .tl-line { width: 1px; flex: 1; background: var(--color-border-tertiary); margin: 3px 0; }
+  .tl-content { flex: 1; padding-bottom: 8px; }
+  .tl-date { font-size: 11px; color: var(--color-text-secondary); }
+  .tl-text { font-size: 13px; color: var(--color-text-primary); }
+
+  .legal-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; }
+  .legal-row:last-child { border-bottom: none; }
+  .legal-icon { width: 22px; height: 22px; border-radius: 50%; background: #e6f1fb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .legal-icon i { font-size: 12px; color: #185fa5; }
+  .legal-label { color: var(--color-text-secondary); flex: 1; }
+  .legal-val { color: var(--color-text-primary); font-weight: 500; }
+
+  .badge-active { background: #eaf3de; color: #3b6d11; border-radius: 6px; font-size: 11px; padding: 3px 9px; font-weight: 500; }
+  .badge-warn { background: #faeeda; color: #854f0b; border-radius: 6px; font-size: 11px; padding: 3px 9px; font-weight: 500; }
+  .section-divider { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .updated { font-size: 11px; color: var(--color-text-secondary); text-align: right; margin-top: 14px; }
+</style>
+
+<div class="ig-wrap">
+  <h2 class="sr-only">Infographic dự án The Gió Riverside – chủ đầu tư An Gia, cập nhật tháng 5/2026</h2>
+
+  <div class="ig-header">
+    <div class="ig-header-tag">Căn hộ cao cấp · An Gia Group (AGG)</div>
+    <div class="ig-header-title">The Gió Riverside</div>
+    <div class="ig-header-sub">TP. Dĩ An, Bình Dương · Khu Đông TP.HCM</div>
+    <div class="ig-header-pills">
+      <span class="ig-pill"><i class="ti ti-home" aria-hidden="true"></i>2.905 căn hộ</span>
+      <span class="ig-pill"><i class="ti ti-building-skyscraper" aria-hidden="true"></i>40 tầng</span>
+      <span class="ig-pill"><i class="ti ti-calendar" aria-hidden="true"></i>Bàn giao Q4/2026</span>
+      <span class="ig-pill"><i class="ti ti-tool" aria-hidden="true"></i>Tổng thầu Ricons</span>
+      <span class="ig-pill"><i class="ti ti-chart-line" aria-hidden="true"></i>Sàn HoSE: AGG</span>
+    </div>
+  </div>
+
+  <div class="section-divider">Thông số dự án</div>
+  <div class="ig-grid4">
+    <div class="card" style="text-align:center">
+      <div class="stat-num stat-accent">2.905</div>
+      <div class="stat-unit">Căn hộ</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-num stat-accent">82</div>
+      <div class="stat-unit">Shophouse</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-num stat-accent">~3,1</div>
+      <div class="stat-unit">Hecta diện tích đất</div>
+    </div>
+    <div class="card" style="text-align:center">
+      <div class="stat-num stat-accent">42%</div>
+      <div class="stat-unit">Mật độ xây dựng</div>
+    </div>
+  </div>
+
+  <div class="ig-grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-map-pin" aria-hidden="true"></i>Vị trí & kết nối</div>
+      <div class="loc-row">
+        <i class="ti ti-map-pin" aria-hidden="true"></i>
+        <div><div class="loc-label">Địa chỉ</div><div class="loc-val">Đường ĐT743A/DT16, phường Bình Thắng, TP. Dĩ An, Bình Dương</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-wave-sine" aria-hidden="true"></i>
+        <div><div class="loc-label">Tọa độ</div><div class="loc-val">Ngã ba sông Đồng Nai & sông Ngọc – 3 mặt view sông</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-road" aria-hidden="true"></i>
+        <div><div class="loc-label">Giao thông</div><div class="loc-val">Cách QL1A 500m · Liền kề nút Tân Vạn (Vành Đai 3)</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-circle-dashed" aria-hidden="true"></i>
+        <div><div class="loc-label">Tam giác vàng</div><div class="loc-val">TP.HCM – TP. Dĩ An (BD) – TP. Biên Hòa (ĐN)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-building" aria-hidden="true"></i>Cấu trúc tháp</div>
+      <div class="tower-grid">
+        <div class="tower-card">
+          <div class="tower-name">Gió Nam 1</div>
+          <div class="tower-desc">Đợt 1 · Mở bán Q2/2025</div>
+        </div>
+        <div class="tower-card">
+          <div class="tower-name">Gió Nam 2</div>
+          <div class="tower-desc">Tháp Gió Nam</div>
+        </div>
+        <div class="tower-card">
+          <div class="tower-name">Gió Đông 1</div>
+          <div class="tower-desc">Tháp Gió Đông</div>
+        </div>
+        <div class="tower-card">
+          <div class="tower-name">Gió Đông 2</div>
+          <div class="tower-desc">Tháp Gió Đông</div>
+        </div>
+      </div>
+      <div style="margin-top:10px; font-size: 12px; color: var(--color-text-secondary);">4 block · 40 tầng nổi · 3 tầng hầm · 100% căn hộ thoáng như căn góc</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Loại hình & Bảng giá</div>
+  <div class="ig-grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-layout" aria-hidden="true"></i>Loại căn hộ & diện tích</div>
+      <div class="unit-row">
+        <span class="unit-type">Studio</span>
+        <span class="unit-area">41,3 m²</span>
+        <span class="unit-price">từ 1,6 tỷ</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">2 phòng ngủ · 2WC</span>
+        <span class="unit-area">65,1 m²</span>
+        <span class="unit-price">~2,6 tỷ</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">2 phòng ngủ+</span>
+        <span class="unit-area">75,5 m²</span>
+        <span class="unit-price">~3 tỷ</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">Shophouse</span>
+        <span class="unit-area">3 tầng</span>
+        <span class="unit-price">Liên hệ CĐT</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-coin" aria-hidden="true"></i>Chính sách tài chính</div>
+      <div class="unit-row">
+        <span class="unit-type">Đơn giá</span>
+        <span class="unit-price">38 – 40 triệu/m²</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">Tài trợ vốn</span>
+        <span class="unit-val" style="font-size:13px">VPBank ~1.000 tỷ đồng</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">Ân hạn gốc</span>
+        <span class="unit-val" style="font-size:13px">3 năm</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">Bàn giao</span>
+        <span class="unit-val" style="font-size:13px">Hoàn thiện cơ bản</span>
+      </div>
+      <div class="unit-row">
+        <span class="unit-type">Sở hữu NN</span>
+        <span class="unit-val" style="font-size:13px">50 năm (người nước ngoài)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Tiến độ xây dựng (tháng 5/2026)</div>
+  <div class="ig-grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-timeline" aria-hidden="true"></i>Mốc thời gian</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><div class="tl-date">12/2022</div><div class="tl-text">Cấp phép xây dựng (số 5226/GPXD)</div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><div class="tl-date">06/2024</div><div class="tl-text">Chính thức khởi công</div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><div class="tl-date">02/2025</div><div class="tl-text">Ký kết 30+ đại lý phân phối</div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot done"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><div class="tl-date">Q2/2025</div><div class="tl-text">Mở bán đợt 1 – Tháp Gió Nam 1</div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot active"></div><div class="tl-line"></div></div>
+          <div class="tl-content"><div class="tl-date">Hiện tại – 5/2026</div><div class="tl-text">Thi công bê tông dầm sàn, ván khuôn, cốt thép tầng trệt <span class="badge-warn">Đang xây</span></div></div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot-col"><div class="tl-dot" style="background:var(--color-border-tertiary)"></div></div>
+          <div class="tl-content"><div class="tl-date">Q4/2026</div><div class="tl-text">Dự kiến bàn giao</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-crane" aria-hidden="true"></i>Hạng mục thi công</div>
+      <div class="prog-item">
+        <div class="prog-label"><span style="font-size:12px;color:var(--color-text-secondary)">Thi công móng cọc nhồi</span><span style="font-size:12px;color:#1d9e75;font-weight:500">Hoàn thành</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:100%;background:#1d9e75"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span style="font-size:12px;color:var(--color-text-secondary)">Thi công tầng hầm (Top-down)</span><span style="font-size:12px;color:#185fa5;font-weight:500">Hoàn thành</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:100%"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span style="font-size:12px;color:var(--color-text-secondary)">Bê tông dầm sàn – ván khuôn</span><span style="font-size:12px;color:#ef9f27;font-weight:500">Đang thi công</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:40%;background:#ef9f27"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span style="font-size:12px;color:var(--color-text-secondary)">Cốt thép tầng thân</span><span style="font-size:12px;color:#ef9f27;font-weight:500">Triển khai</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:20%;background:#ef9f27"></div></div>
+      </div>
+      <div class="prog-item">
+        <div class="prog-label"><span style="font-size:12px;color:var(--color-text-secondary)">Hoàn thiện & bàn giao</span><span style="font-size:12px;color:var(--color-text-secondary)">Q4/2026</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:5%;background:#b4b2a9"></div></div>
+      </div>
+      <div style="margin-top:10px; font-size:12px; color:var(--color-text-secondary);">Tổng thầu Ricons – duy trì thi công liên tục ngày đêm</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Tiện ích nội khu</div>
+  <div class="card" style="margin-bottom:12px">
+    <div class="amen-grid">
+      <div class="amen-item"><i class="ti ti-swimming" aria-hidden="true"></i>Hồ bơi Sky View tầng 40 (view bình minh + hoàng hôn)</div>
+      <div class="amen-item"><i class="ti ti-swimming" aria-hidden="true"></i>Hồ bơi tầng trệt & tầng 20</div>
+      <div class="amen-item"><i class="ti ti-shopping-bag" aria-hidden="true"></i>Trung tâm thương mại khối đế</div>
+      <div class="amen-item"><i class="ti ti-walk" aria-hidden="true"></i>Đường dạo bộ ven sông Đồng Nai</div>
+      <div class="amen-item"><i class="ti ti-trees" aria-hidden="true"></i>Công viên nội khu & mảng xanh</div>
+      <div class="amen-item"><i class="ti ti-dumbbell" aria-hidden="true"></i>Khu thể thao đa năng</div>
+      <div class="amen-item"><i class="ti ti-coffee" aria-hidden="true"></i>Khu ẩm thực – cafe</div>
+      <div class="amen-item"><i class="ti ti-friends" aria-hidden="true"></i>Khu sinh hoạt cộng đồng</div>
+      <div class="amen-item"><i class="ti ti-playground" aria-hidden="true"></i>Sân chơi trẻ em</div>
+      <div class="amen-item"><i class="ti ti-grill" aria-hidden="true"></i>Vườn BBQ</div>
+      <div class="amen-item"><i class="ti ti-shield-check" aria-hidden="true"></i>An ninh 24/7 – Camera giám sát</div>
+      <div class="amen-item"><i class="ti ti-device-laptop" aria-hidden="true"></i>Công nghệ thông minh tích hợp</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Pháp lý & chủ đầu tư</div>
+  <div class="ig-grid2">
+    <div class="card">
+      <div class="card-title"><i class="ti ti-file-certificate" aria-hidden="true"></i>Hồ sơ pháp lý</div>
+      <div class="legal-row">
+        <div class="legal-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="legal-label">Quyết định QH 1/500</span>
+        <span class="legal-val">511/QĐ-UBND (27/01/2022)</span>
+      </div>
+      <div class="legal-row">
+        <div class="legal-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="legal-label">GCNQSD đất</span>
+        <span class="legal-val">Đã cấp <span class="badge-active">Sạch</span></span>
+      </div>
+      <div class="legal-row">
+        <div class="legal-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="legal-label">Giấy phép xây dựng</span>
+        <span class="legal-val">5226/GPXD (05/12/2022)</span>
+      </div>
+      <div class="legal-row">
+        <div class="legal-icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+        <span class="legal-label">Giấy phép bán hàng</span>
+        <span class="legal-val">Đã cấp Q1/2025 <span class="badge-active">Hợp lệ</span></span>
+      </div>
+      <div class="legal-row">
+        <div class="legal-icon"><i class="ti ti-home" aria-hidden="true"></i></div>
+        <span class="legal-label">Sổ hồng</span>
+        <span class="legal-val">Từng căn (VN: lâu dài)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-building-estate" aria-hidden="true"></i>Về chủ đầu tư An Gia</div>
+      <div class="loc-row">
+        <i class="ti ti-calendar" aria-hidden="true"></i>
+        <div><div class="loc-label">Thành lập</div><div class="loc-val">2006 · Cổ phần hóa 2012 · Phát triển DA từ 2014</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-chart-line" aria-hidden="true"></i>
+        <div><div class="loc-label">Niêm yết</div><div class="loc-val">HoSE – Mã chứng khoán AGG (2020)</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-list-check" aria-hidden="true"></i>
+        <div><div class="loc-label">Dự án đã bàn giao</div><div class="loc-val">The Standard, Westgate, The Sóng, Sky89, River Panorama 1&2, Riverside, Skyline, The Star…</div></div>
+      </div>
+      <div class="loc-row">
+        <i class="ti ti-users" aria-hidden="true"></i>
+        <div><div class="loc-label">Mạng lưới phân phối</div><div class="loc-val">Hơn 30 đại lý (An Gia Homes, Cali Homes, Pitaland, Aureal…)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="updated"><i class="ti ti-refresh" aria-hidden="true"></i> Cập nhật tháng 5/2026 · Nguồn: An Gia Group, VnExpress, CafeFine, Batdongsan.com.vn</div>
+</div>
